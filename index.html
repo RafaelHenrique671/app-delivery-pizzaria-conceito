@@ -1,0 +1,949 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pizza House — Salvador</title>
+<meta name="description" content="Monte sua pizza meia a meia, combos com refri grátis e esfihas a partir de R$ 4,90 em Salvador.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Archivo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0A0A0A; --panel:#161310; --panel2:#1E1913; --line:#2E2618;
+  --gold:#EBA305; --gold2:#FFC53D; --red:#D90416; --cream:#FFF6E8; --muted:#C9BBA3;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --nav-h:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Archivo,system-ui,sans-serif;overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
+img{display:block;max-width:100%}
+.app{max-width:1120px;margin:0 auto;padding:0 16px calc(var(--nav-h) + 96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:760px){.app{padding-left:28px;padding-right:28px}}
+
+/* ---------- header ---------- */
+header{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+.logo{width:56px;height:56px;border-radius:50%;flex:none;box-shadow:0 0 0 2px #3a2c10,0 8px 22px rgba(0,0,0,.6)}
+.brand{line-height:1.02;min-width:0}
+.brand .name{font-family:Cinzel,serif;font-weight:800;font-size:clamp(20px,5.4vw,30px);letter-spacing:.04em;color:var(--gold2);white-space:nowrap}
+.brand .sub{font-family:Cinzel,serif;font-weight:700;letter-spacing:.52em;font-size:12px;color:#FF4655;margin-top:2px}
+.head-right{margin-left:auto;text-align:right;flex:none}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:7px 10px;border-radius:999px;background:#1d1710;border:1px solid var(--line)}
+.status .dot{width:8px;height:8px;border-radius:50%;background:#37d67a;box-shadow:0 0 0 0 rgba(55,214,122,.6);animation:ping 1.8s infinite}
+.status.closed .dot{background:var(--red);animation:none}
+@keyframes ping{70%{box-shadow:0 0 0 7px rgba(55,214,122,0)}100%{box-shadow:0 0 0 0 rgba(55,214,122,0)}}
+.head-addr{font-size:11.5px;color:var(--muted);margin-top:5px;font-weight:600}
+@media(max-width:430px){.head-addr{display:none}.logo{width:48px;height:48px}}
+
+/* ---------- views & transitions ---------- */
+.view{display:none}
+.view.active{display:block}
+.view.whip-r{animation:whipR .42s var(--spring)}
+.view.whip-l{animation:whipL .42s var(--spring)}
+@keyframes whipR{from{opacity:0;transform:translateX(46px) skewX(-2deg)}to{opacity:1;transform:none}}
+@keyframes whipL{from{opacity:0;transform:translateX(-46px) skewX(2deg)}to{opacity:1;transform:none}}
+#iris{position:fixed;inset:0;background:radial-gradient(circle at var(--ix,50%) var(--iy,80%),#2a1e08,#0A0A0A 70%);clip-path:circle(0 at var(--ix,50%) var(--iy,80%));pointer-events:none;z-index:80}
+#iris.go{transition:clip-path .55s cubic-bezier(.6,0,.2,1);clip-path:circle(150% at var(--ix,50%) var(--iy,80%))}
+#flash{position:fixed;inset:0;background:radial-gradient(circle,#FFE9B0,var(--gold) 55%,transparent 78%);opacity:0;pointer-events:none;z-index:90}
+#flash.go{animation:flashA .8s ease-out}
+@keyframes flashA{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding:18px 0 8px;overflow:clip;margin:0 -16px;padding-left:16px;padding-right:16px}
+.sunburst{position:absolute;left:50%;top:52%;width:min(560px,100vw);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,rgba(235,163,5,.14) 0 7deg,transparent 7deg 14deg);
+  -webkit-mask-image:radial-gradient(circle,#000 0 58%,transparent 71%);mask-image:radial-gradient(circle,#000 0 58%,transparent 71%);
+  animation:spin 46s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hero h1{position:relative;margin:2px 0 0;font-weight:900;font-size:clamp(40px,11.5vw,84px);line-height:.94;letter-spacing:-.01em;text-transform:uppercase}
+.hero h1 .gold{color:var(--gold);display:block;text-shadow:0 4px 0 rgba(0,0,0,.45)}
+.hero h1 .red{color:var(--red)}
+.hero p{position:relative;margin:10px auto 0;color:var(--muted);font-weight:600;font-size:15px;max-width:460px}
+.hero-pizza-wrap{position:relative;width:min(400px,84vw);margin:16px auto 4px;aspect-ratio:1}
+.hero-ring{position:absolute;inset:-4%;border-radius:50%;border:3px dashed rgba(235,163,5,.55);animation:spinC 30s linear infinite}
+@keyframes spinC{to{transform:rotate(360deg)}}
+.hero-pizza{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 34px rgba(0,0,0,.65));animation:spinSlow 55s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.badge-queridinha{position:absolute;right:-6px;top:6%;background:var(--red);color:#fff;font-weight:900;text-align:center;
+  padding:10px 14px;border-radius:18px;transform:rotate(7deg);box-shadow:0 12px 26px rgba(217,4,22,.45);animation:pulse 1.7s var(--spring) infinite;line-height:1.05;z-index:3}
+.badge-queridinha small{display:block;font-size:10.5px;letter-spacing:.14em}
+.badge-queridinha b{font-size:21px}
+@keyframes pulse{0%,100%{transform:rotate(7deg) scale(1)}50%{transform:rotate(7deg) scale(1.09)}}
+.badge-refri{position:absolute;left:-8px;bottom:9%;background:var(--gold);color:#1c1200;font-weight:900;font-size:12.5px;
+  padding:9px 12px;border-radius:999px;transform:rotate(-6deg);box-shadow:0 10px 22px rgba(235,163,5,.35);animation:floaty 3.2s ease-in-out infinite;z-index:3}
+@keyframes floaty{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-7px)}}
+.float-ing{position:absolute;width:64px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55));animation:floaty2 4s ease-in-out infinite;z-index:2}
+@keyframes floaty2{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-10px) rotate(5deg)}}
+.hero-ctas{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 22px;border-radius:999px;
+  font-weight:900;font-size:16px;transition:transform .18s var(--spring)}
+.btn:active{transform:scale(.94)}
+.btn-gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1200;box-shadow:0 14px 30px rgba(235,163,5,.32)}
+.btn-ghost{background:#1d1710;border:1.5px solid var(--line);color:var(--cream)}
+
+/* ---------- ribbon ---------- */
+.ribbon-wrap{overflow:hidden;margin:16px -16px 0;padding:8px 0}
+.ribbon{margin:0 -8px;background:var(--red);color:#fff;overflow:hidden;transform:rotate(-1.1deg) scale(1.02);box-shadow:0 10px 24px rgba(0,0,0,.45)}
+.ribbon-track{display:flex;white-space:nowrap;font-weight:900;letter-spacing:.06em;font-size:14px;padding:10px 0;animation:marquee 18s linear infinite;width:max-content}
+.ribbon-track span{padding:0 14px}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- sections / cards ---------- */
+section.block{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.sec-head h2{margin:0;font-size:clamp(22px,6vw,32px);font-weight:900;text-transform:uppercase;letter-spacing:.01em}
+.sec-head h2 em{font-style:normal;color:var(--gold)}
+.sec-head .hint{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:700;text-align:right;flex:none}
+.rail{display:grid;grid-auto-flow:column;grid-auto-columns:min(76vw,300px);gap:14px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr)}.rail{grid-auto-columns:300px}}
+@media(min-width:1020px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;animation:cardIn .5s var(--spring) both;min-width:0}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+.card .pic{position:relative;aspect-ratio:1.12;display:grid;place-items:center}
+.card .pic>img{max-height:100%;object-fit:contain;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55));transition:transform .35s var(--spring)}
+.card:active .pic>img{transform:scale(1.05) rotate(-2deg)}
+.card .pic>img.round{border-radius:50%;aspect-ratio:1;object-fit:cover;width:88%}
+.split-pic{position:relative;width:88%;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 14px 22px rgba(0,0,0,.55)}
+.split-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.split-pic .l{clip-path:inset(0 50% 0 0)}
+.split-pic .r{clip-path:inset(0 0 0 50%)}
+.split-pic::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;background:rgba(255,246,232,.85);transform:translateX(-50%)}
+.tag{position:absolute;top:0;left:0;background:var(--red);color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.1em;padding:5px 9px;border-radius:999px;z-index:2}
+.tag.gold{background:var(--gold);color:#1c1200}
+.card h3{margin:0;font-size:16.5px;font-weight:900;line-height:1.15}
+.card .desc{margin:0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.35;flex:1}
+.price{font-size:21px;font-weight:900;color:var(--gold2)}
+.price-row small{font-size:12px;color:var(--muted);font-weight:700}
+.stepper{display:flex;align-items:center;justify-content:space-between;width:100%;background:#0f0c08;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.stepper button{width:46px;height:44px;flex:none;border-radius:999px;font-size:24px;font-weight:900;display:grid;place-items:center;transition:transform .15s var(--spring)}
+.stepper button:active{transform:scale(.88)}
+.stepper .plus{background:var(--gold);color:#1c1200}
+.stepper .minus{color:var(--cream)}
+.stepper .minus:disabled{opacity:.25}
+.stepper .qty{font-size:17px;font-weight:900;min-width:34px;text-align:center}
+.stepper .qty.bump{animation:bump .35s var(--spring)}
+@keyframes bump{40%{transform:scale(1.45);color:var(--gold2)}}
+.card .mount{width:100%;min-height:48px;border-radius:999px;background:var(--gold);color:#1c1200;font-weight:900;font-size:14.5px;padding:0 8px;transition:transform .18s var(--spring)}
+.card .mount:active{transform:scale(.95)}
+
+/* fidelity banner */
+.fidelity{margin-top:28px;background:linear-gradient(120deg,#241806,#171106);border:1.5px dashed rgba(235,163,5,.6);border-radius:22px;padding:18px;display:flex;gap:14px;align-items:center}
+.fidelity .pts{flex:none;text-align:center;background:var(--gold);color:#1c1200;border-radius:18px;padding:10px 14px;min-width:92px}
+.fidelity .pts b{font-size:28px;display:block;line-height:1}
+.fidelity .pts small{font-size:10.5px;font-weight:900;letter-spacing:.08em}
+.fidelity h3{margin:0 0 4px;font-size:17px;font-weight:900}
+.fidelity p{margin:0;color:var(--muted);font-size:13.5px;font-weight:600;line-height:1.4}
+.fidelity p b{color:var(--gold2)}
+
+/* ---------- menu ---------- */
+.menu-hero{padding:14px 0 4px}
+.menu-hero h2{margin:0;font-size:clamp(30px,8.5vw,52px);font-weight:900;text-transform:uppercase;line-height:.98}
+.menu-hero h2 em{font-style:normal;color:var(--gold)}
+.menu-hero p{color:var(--muted);font-weight:600;margin:8px 0 0}
+.search{margin-top:16px;display:flex;align-items:center;gap:10px;background:#171208;border:1.5px solid var(--line);border-radius:999px;padding:0 18px;min-height:54px}
+.search svg{flex:none}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--cream);font:inherit;font-weight:700;font-size:16px}
+.search input::placeholder{color:#8d7d63}
+.chips{position:sticky;top:0;z-index:30;display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;background:linear-gradient(180deg,var(--bg) 78%,transparent);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;padding:0 18px;border-radius:999px;background:#1d1710;border:1.5px solid var(--line);font-weight:900;font-size:14px;transition:all .2s var(--spring)}
+.chip.on{background:var(--gold);color:#1c1200;border-color:var(--gold);transform:scale(1.04)}
+.empty{display:none;text-align:center;color:var(--muted);font-weight:700;padding:34px 10px}
+.note{color:#8d7d63;font-size:12px;font-weight:600;margin-top:12px;line-height:1.45}
+
+/* ---------- builder ---------- */
+.builder-head{text-align:center;padding:14px 0 0}
+.builder-head h2{margin:0;font-size:clamp(30px,8.5vw,52px);font-weight:900;text-transform:uppercase;line-height:.98}
+.builder-head h2 em{font-style:normal;color:var(--red)}
+.builder-head p{color:var(--muted);font-weight:600;margin:8px auto 0;max-width:440px}
+.mode-toggle{display:flex;background:#171208;border:1.5px solid var(--line);border-radius:999px;padding:4px;max-width:380px;margin:18px auto 0}
+.mode-toggle button{flex:1;min-height:46px;border-radius:999px;font-weight:900;font-size:15px;color:var(--muted);transition:all .22s var(--spring)}
+.mode-toggle button.on{background:var(--gold);color:#1c1200}
+.stage{position:relative;width:min(380px,86vw);aspect-ratio:1;margin:22px auto 6px}
+.stage .sunburst{top:50%}
+.big-pizza{position:absolute;inset:4%;border-radius:50%;overflow:hidden;box-shadow:0 30px 44px rgba(0,0,0,.65),0 0 0 3px rgba(235,163,5,.35)}
+.big-pizza .half{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.big-pizza .half.l{clip-path:inset(0 50% 0 0)}
+.big-pizza .half.r{clip-path:inset(0 0 0 50%)}
+.big-pizza .half.enter-l{animation:enterL .55s var(--spring)}
+.big-pizza .half.enter-r{animation:enterR .55s var(--spring)}
+@keyframes enterL{from{transform:translateX(-34%) rotate(-9deg);opacity:.4}to{transform:none;opacity:1}}
+@keyframes enterR{from{transform:translateX(34%) rotate(9deg);opacity:.4}to{transform:none;opacity:1}}
+.big-pizza .divider{position:absolute;left:50%;top:0;bottom:0;width:4px;background:rgba(255,246,232,.9);transform:translateX(-50%);transition:opacity .3s;z-index:2}
+.big-pizza.whole .divider{opacity:0}
+.big-pizza.whole .half.l{clip-path:inset(0 0 0 0)}
+.big-pizza.whole .half.r{opacity:0}
+.half-labels{display:flex;gap:10px;max-width:520px;margin:14px auto 0}
+.half-label{flex:1;min-height:60px;border-radius:16px;background:#171208;border:2px solid var(--line);padding:8px 12px;text-align:left;transition:all .2s var(--spring);min-width:0}
+.half-label small{display:block;font-size:10.5px;font-weight:900;letter-spacing:.12em;color:var(--muted)}
+.half-label b{font-size:15px;line-height:1.15}
+.half-label.on{border-color:var(--gold);background:#241806;transform:scale(1.03)}
+.half-label .hp{color:var(--gold2);font-weight:900;font-size:13px}
+.flavors{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:720px;margin:16px auto 0}
+@media(min-width:700px){.flavors{grid-template-columns:repeat(4,1fr)}}
+.flavor{display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:8px;text-align:left;min-height:64px;transition:all .2s var(--spring);min-width:0}
+.flavor:active{transform:scale(.96)}
+.flavor img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none}
+.flavor b{font-size:13.5px;line-height:1.12;display:block}
+.flavor span{font-size:12.5px;color:var(--gold2);font-weight:900}
+.flavor.sel{border-color:var(--gold);background:#241806;box-shadow:0 8px 20px rgba(235,163,5,.18)}
+.borda{max-width:720px;margin:20px auto 0}
+.borda h3{margin:0 0 10px;font-size:16px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.borda-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.borda-opt{min-height:58px;border-radius:16px;background:var(--panel);border:2px solid var(--line);padding:10px 12px;text-align:left;transition:all .2s var(--spring)}
+.borda-opt b{display:block;font-size:14.5px}
+.borda-opt span{font-size:12.5px;color:var(--muted);font-weight:700}
+.borda-opt.on{border-color:var(--red);background:#22060a}
+.builder-actions{max-width:720px;margin:20px auto 0;display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:stretch}
+@media(max-width:420px){.builder-actions{grid-template-columns:132px 1fr}}
+.builder-actions .stepper button{height:52px}
+.add-built{min-height:58px;border-radius:999px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1200;font-weight:900;font-size:16.5px;
+  box-shadow:0 14px 30px rgba(235,163,5,.3);transition:transform .18s var(--spring);padding:0 14px}
+.add-built:active{transform:scale(.95)}
+.add-built small{display:block;font-size:12px;font-weight:800;opacity:.75}
+
+/* ---------- footer info ---------- */
+.info{margin-top:36px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;gap:14px}
+@media(min-width:700px){.info{grid-template-columns:repeat(3,1fr)}}
+.info h4{margin:0 0 5px;font-size:12px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.info p{margin:0;font-weight:700;font-size:14.5px;line-height:1.45}
+.info p span{color:var(--muted);font-weight:600}
+
+/* ---------- cart bar + bottom nav ---------- */
+#cartBar{position:fixed;left:50%;transform:translate(-50%,160%);bottom:calc(var(--nav-h) + 12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  width:min(560px,calc(100vw - 28px));z-index:60;background:linear-gradient(180deg,#F5B41B,var(--gold));color:#1c1200;border-radius:999px;
+  min-height:58px;display:none;align-items:center;gap:10px;padding:6px 8px 6px 16px;font-weight:900;box-shadow:0 18px 36px rgba(0,0,0,.55)}
+#cartBar.show{display:flex;transform:translate(-50%,0);animation:cartIn .45s var(--spring)}
+@keyframes cartIn{from{transform:translate(-50%,160%)}to{transform:translate(-50%,0)}}
+#cartBar .cb-count{background:#1c1200;color:var(--gold2);border-radius:999px;min-width:34px;height:34px;display:grid;place-items:center;padding:0 8px;flex:none}
+#cartBar .cb-label{flex:1;text-align:left;font-size:15.5px;line-height:1.1;min-width:0}
+#cartBar .cb-label small{display:block;font-size:11.5px;font-weight:800;opacity:.75}
+#cartBar .cb-total{font-size:18px;padding-right:12px;flex:none}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:55;background:rgba(12,9,5,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.bottom .inner{max-width:640px;width:100%;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);height:var(--nav-h)}
+nav.bottom button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:900;color:var(--muted);position:relative;transition:color .2s}
+nav.bottom button svg{width:24px;height:24px}
+nav.bottom button.on{color:var(--gold2)}
+nav.bottom .center-btn{margin:-22px 6px 8px;border-radius:22px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1c1200;
+  box-shadow:0 14px 28px rgba(235,163,5,.35);font-size:13px;line-height:1.1;transition:transform .18s var(--spring)}
+nav.bottom .center-btn:active{transform:scale(.93)}
+nav.bottom .center-btn.on{color:#1c1200}
+.nav-badge{position:absolute;top:8px;right:calc(50% - 26px);background:var(--red);color:#fff;font-size:11px;font-weight:900;min-width:21px;height:21px;border-radius:999px;display:none;place-items:center;padding:0 5px}
+.nav-badge.show{display:grid}
+.nav-badge.bump{animation:bump .4s var(--spring)}
+
+/* ---------- sheet ---------- */
+#scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);opacity:0;pointer-events:none;transition:opacity .3s;z-index:65}
+#scrim.show{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:min(620px,100vw);max-height:92dvh;overflow-y:auto;z-index:70;
+  background:#14100B;border:1px solid var(--line);border-bottom:0;border-radius:28px 28px 0 0;padding:10px 20px calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transition:transform .5s var(--spring)}
+#sheet.show{transform:translate(-50%,0)}
+.grab{width:52px;height:5px;border-radius:99px;background:#3a2f1c;margin:4px auto 14px}
+#sheet h2{margin:0;font-size:26px;font-weight:900;text-transform:uppercase}
+#sheet h2 em{font-style:normal;color:var(--gold)}
+.sheet-sub{color:var(--muted);font-weight:600;margin:5px 0 14px;font-size:14px}
+.cart-line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #241c10}
+.cart-line img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;background:#1d1710}
+.cart-line .cl-info{flex:1;min-width:0}
+.cart-line b{font-size:15px;line-height:1.15;display:block}
+.cart-line .cl-desc{color:var(--muted);font-size:12.5px;font-weight:600}
+.cart-line .cl-price{color:var(--gold2);font-weight:900;font-size:15px;margin-top:2px}
+.cart-line .stepper{width:146px;flex:none}
+.cart-line .stepper button{width:44px;height:44px}
+@media(max-width:430px){
+  .cart-line{flex-wrap:wrap}
+  .cart-line .stepper{width:100%;order:3}
+  .cart-line .stepper button{width:52px;height:44px}
+}
+.cart-empty{text-align:center;padding:26px 8px;color:var(--muted);font-weight:700}
+.cart-empty img{width:130px;margin:0 auto 10px}
+.pts-bar{margin:16px 0;background:#241806;border:1.5px dashed rgba(235,163,5,.55);border-radius:18px;padding:14px 16px}
+.pts-bar .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pts-bar b{font-size:15px}
+.pts-bar .big{font-size:24px;color:var(--gold2);font-weight:900}
+.pts-track{height:10px;background:#0f0c08;border-radius:99px;margin-top:10px;overflow:hidden}
+.pts-fill{height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:99px;transition:width .6s var(--spring)}
+.pts-bar small{color:var(--muted);font-weight:700;display:block;margin-top:8px}
+.seg{display:flex;background:#0f0c08;border:1.5px solid var(--line);border-radius:999px;padding:4px;margin:14px 0}
+.seg button{flex:1;min-height:46px;border-radius:999px;font-weight:900;color:var(--muted);transition:all .2s var(--spring)}
+.seg button.on{background:var(--red);color:#fff}
+.field{width:100%;background:#0f0c08;border:1.5px solid var(--line);border-radius:16px;color:var(--cream);font:inherit;font-weight:600;
+  padding:14px 16px;min-height:52px;outline:0;margin-bottom:10px}
+.field:focus{border-color:var(--gold)}
+textarea.field{min-height:70px;resize:vertical}
+.totals{margin:14px 0;font-weight:700}
+.totals .row{display:flex;justify-content:space-between;padding:5px 0;color:var(--muted)}
+.totals .row.grand{color:var(--cream);font-size:20px;font-weight:900;border-top:1px solid var(--line);margin-top:7px;padding-top:12px}
+.totals .row.grand span:last-child{color:var(--gold2)}
+.sheet-foot{position:sticky;bottom:0;background:#14100B;padding:6px 0 2px;margin-top:4px}
+.send-btn{width:100%;min-height:60px;border-radius:999px;background:#22c15e;color:#04160a;font-weight:900;font-size:17px;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 16px 32px rgba(34,193,94,.3);transition:transform .18s var(--spring)}
+.send-btn:active{transform:scale(.96)}
+.send-btn:disabled{opacity:.4;box-shadow:none}
+.sheet-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;background:#241c10;font-size:19px;font-weight:900}
+
+/* celebration */
+#celebrate{position:fixed;inset:0;z-index:85;display:none;place-items:center;background:rgba(5,3,0,.72);padding:20px}
+#celebrate.show{display:grid}
+.cele-card{background:#171106;border:2px solid var(--gold);border-radius:28px;padding:28px 24px;text-align:center;max-width:400px;width:100%;animation:celeIn .55s var(--spring)}
+@keyframes celeIn{from{transform:scale(.7) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.cele-card img{width:150px;margin:0 auto}
+.cele-card h2{margin:8px 0 6px;font-size:28px;font-weight:900;text-transform:uppercase}
+.cele-card h2 em{font-style:normal;color:var(--gold)}
+.cele-card p{color:var(--muted);font-weight:600;margin:0 0 18px;line-height:1.45}
+.rain{position:fixed;top:-90px;z-index:86;pointer-events:none;animation:rainFall linear forwards}
+@keyframes rainFall{to{transform:translateY(115vh) rotate(340deg);opacity:.9}}
+.fly{position:fixed;z-index:95;pointer-events:none;border-radius:50%;object-fit:cover;box-shadow:0 14px 26px rgba(0,0,0,.55)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,20px);
+  background:var(--cream);color:#1c1200;font-weight:900;font-size:14px;padding:12px 18px;border-radius:999px;z-index:96;opacity:0;pointer-events:none;transition:all .35s var(--spring);white-space:nowrap;max-width:92vw;text-overflow:ellipsis;overflow:hidden}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img class="logo" src="assets/logo.svg" alt="Logo Pizza House">
+    <div class="brand">
+      <div class="name">PIZZA HOUSE</div>
+      <div class="sub">PIZZA</div>
+    </div>
+    <div class="head-right">
+      <span class="status" id="statusPill"><span class="dot"></span><span id="statusText">Aberto até 23h30</span></span>
+      <div class="head-addr">R. São Marcelo, 26 · Mata Escura</div>
+    </div>
+  </header>
+
+  <!-- ============ HOME ============ -->
+  <main class="view active" id="view-home">
+    <div class="hero">
+      <div class="sunburst"></div>
+      <h1>Bateu aquela <span class="gold">fome<span class="red">?</span></span></h1>
+      <p>Pizza grande meia a meia, combo com refri grátis e esfiha a partir de R$ 4,90. Direto da Mata Escura pra sua casa.</p>
+      <div class="hero-pizza-wrap">
+        <div class="hero-ring"></div>
+        <img class="hero-pizza" src="assets/pizza-hero.webp" alt="Pizza grande da Pizza House">
+        <img class="float-ing" src="assets/ing-0.webp" alt="" style="left:-14px;top:2%">
+        <img class="float-ing" src="assets/ing-3.webp" alt="" style="right:-10px;bottom:16%;width:54px;animation-delay:.7s">
+        <div class="badge-queridinha"><small>QUERIDINHA</small><b>R$ 44,99</b></div>
+        <div class="badge-refri">+ REFRI 1L GRÁTIS</div>
+      </div>
+      <div class="hero-ctas">
+        <button class="btn btn-gold" data-go="builder">Montar minha pizza</button>
+        <button class="btn btn-ghost" data-go="menu">Ver cardápio</button>
+      </div>
+    </div>
+
+    <div class="ribbon-wrap"><div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbonTrack"></div></div></div>
+
+    <section class="block">
+      <div class="sec-head"><h2>Combos <em>da casa</em></h2><span class="hint">refri 1L grátis<br>nos combos</span></div>
+      <div class="rail" id="railCombos"></div>
+    </section>
+
+    <div class="fidelity">
+      <div class="pts"><b id="fidPts">10</b><small>PONTOS</small></div>
+      <div>
+        <h3>Clube Pizza House</h3>
+        <p>Cliente novo já começa com <b>10 pontos</b>. Depois, <b>cada R$ 1 do pedido vira 1 ponto</b> pra trocar por recompensas. Monta o pedido e vê seus pontos subirem ao vivo.</p>
+      </div>
+    </div>
+
+    <section class="block">
+      <div class="sec-head"><h2>Esfihas <em>quentinhas</em></h2><span class="hint">a partir de<br>R$ 4,90</span></div>
+      <div class="grid" id="gridEsfihasHome"></div>
+    </section>
+
+    <section class="block">
+      <div class="sec-head"><h2>Sabores <em>pra montar</em></h2><span class="hint">grande salgada<br>a partir de R$ 44</span></div>
+      <div class="rail" id="railSabores"></div>
+    </section>
+
+    <div class="info">
+      <div><h4>Onde estamos</h4><p>Endereço ilustrativo<br><span>Salvador/BA</span></p></div>
+      <div><h4>Horário</h4><p>Todos os dias<br><span>18h às 23h30</span></p></div>
+      <div><h4>Pedidos</h4><p>(71) 99999-9999<br><span>delivery e retirada</span></p></div>
+    </div>
+  </main>
+
+  <!-- ============ MENU ============ -->
+  <main class="view" id="view-menu">
+    <div class="menu-hero">
+      <h2>Cardápio <em>completo</em></h2>
+      <p id="menuStatus">Combos, pizzas, esfihas e bebidas — do jeitinho que a casa vende.</p>
+      <label class="search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EBA305" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="searchInput" type="search" placeholder="Buscar: calabresa, esfiha, refri…" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div id="menuSections"></div>
+    <div class="empty" id="menuEmpty">Nada por aqui com esse nome.<br>Tenta “calabresa” ou “esfiha”.</div>
+    <p class="note">* Preços de bebidas avulsas, da borda Catupiry e das metades de frango Catupiry e chocolate são ilustrativos neste protótipo e confirmados pela casa no pedido. Os demais combos, pizzas e esfihas seguem o cardápio atual da Pizza House.</p>
+    <div class="info">
+      <div><h4>Onde estamos</h4><p>Endereço ilustrativo<br><span>Salvador/BA</span></p></div>
+      <div><h4>Horário</h4><p>Todos os dias<br><span>18h às 23h30</span></p></div>
+      <div><h4>Fidelidade</h4><p>Cada R$ 1 = 1 ponto<br><span>cliente novo ganha 10</span></p></div>
+    </div>
+  </main>
+
+  <!-- ============ BUILDER ============ -->
+  <main class="view" id="view-builder">
+    <div class="builder-head">
+      <h2>Monte sua <em>pizza</em></h2>
+      <p>Escolhe as duas metades, a borda, e vê a pizza se montar na sua frente. Total ao vivo, sem surpresa.</p>
+      <div class="mode-toggle" role="tablist" aria-label="Tipo de pizza">
+        <button id="modeMeia" class="on">Meia a meia</button>
+        <button id="modeInteira">Inteira</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="sunburst"></div>
+      <div class="big-pizza" id="bigPizza">
+        <img class="half l" id="halfImgL" src="assets/pizza-calabresa.webp" alt="Primeira metade da pizza">
+        <img class="half r" id="halfImgR" src="assets/pizza-mussarela.webp" alt="Segunda metade da pizza">
+        <div class="divider"></div>
+      </div>
+      <div class="badge-queridinha" style="top:-2%"><small>GRANDE</small><b id="builderBadge">R$ 46,50</b></div>
+    </div>
+
+    <div class="half-labels" id="halfLabels">
+      <button class="half-label on" id="labelL"><small>METADE 1</small><b id="labelLName">Calabresa Acebolada</b><br><span class="hp" id="labelLPrice">R$ 24,00</span></button>
+      <button class="half-label" id="labelR"><small>METADE 2</small><b id="labelRName">Mussarela</b><br><span class="hp" id="labelRPrice">R$ 22,50</span></button>
+    </div>
+
+    <div class="flavors" id="flavors"></div>
+
+    <div class="borda">
+      <h3>Borda</h3>
+      <div class="borda-opts">
+        <button class="borda-opt on" data-borda="tradicional"><b>Massa tradicional</b><span>já inclusa</span></button>
+        <button class="borda-opt" data-borda="catupiry"><b>Borda Catupiry Original</b><span>+ R$ 9,90*</span></button>
+      </div>
+    </div>
+
+    <div class="builder-actions">
+      <div class="stepper" aria-label="Quantidade de pizzas">
+        <button class="minus" id="builtMinus" aria-label="Diminuir">−</button>
+        <span class="qty" id="builtQty">1</span>
+        <button class="plus" id="builtPlus" aria-label="Aumentar">+</button>
+      </div>
+      <button class="add-built" id="addBuilt">Adicionar ao pedido<small id="addBuiltTotal">R$ 46,50</small></button>
+    </div>
+    <p class="note" style="text-align:center">Preço por metade, como no cardápio da casa. *Valor da borda ilustrativo neste protótipo.</p>
+  </main>
+</div>
+
+<button id="cartBar" aria-label="Abrir meu pedido">
+  <span class="cb-count" id="cbCount">0</span>
+  <span class="cb-label">Ver meu pedido<small id="cbPts">+0 pontos no Clube</small></span>
+  <span class="cb-total" id="cbTotal">R$ 0,00</span>
+</button>
+
+<nav class="bottom" aria-label="Navegação principal">
+  <div class="inner">
+    <button data-nav="home" class="on">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+      Início
+    </button>
+    <button data-nav="menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Cardápio
+    </button>
+    <button data-nav="builder" class="center-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M12 8h.01M8.5 14h.01M15.5 15h.01"/></svg>
+      Montar pizza
+    </button>
+    <button data-nav="cart" id="navCart">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      Pedido
+      <span class="nav-badge" id="navBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<div id="scrim"></div>
+<aside id="sheet" aria-label="Meu pedido">
+  <div class="grab"></div>
+  <button class="sheet-close" id="sheetClose" aria-label="Fechar pedido">✕</button>
+  <h2>Meu <em>pedido</em></h2>
+  <p class="sheet-sub">Pizza House · Salvador · 18h às 23h30</p>
+  <div id="cartLines"></div>
+  <div class="pts-bar">
+    <div class="row"><b>Pontos que esse pedido gera</b><span class="big" id="sheetPts">+10</span></div>
+    <div class="pts-track"><div class="pts-fill" id="ptsFill"></div></div>
+    <small id="ptsHint">10 pontos de boas-vindas de cliente novo + 1 ponto a cada R$ 1.</small>
+  </div>
+  <div class="seg" id="fulfillSeg">
+    <button data-fulfill="Delivery" class="on">Delivery</button>
+    <button data-fulfill="Retirada">Retirada</button>
+  </div>
+  <input class="field" id="custName" type="text" placeholder="Seu nome" autocomplete="name">
+  <input class="field" id="custAddr" type="text" placeholder="Endereço de entrega (rua, número, bairro)" autocomplete="street-address">
+  <textarea class="field" id="custObs" placeholder="Observação: sem cebola, ponto da massa, troco pra quanto…"></textarea>
+  <div class="sheet-foot"><div class="totals">
+    <div class="row"><span>Subtotal</span><span id="subTotal">R$ 0,00</span></div>
+    <div class="row"><span>Entrega</span><span id="deliveryNote">confirmada no WhatsApp</span></div>
+    <div class="row grand"><span>Total</span><span id="grandTotal">R$ 0,00</span></div>
+  </div>
+  <button class="send-btn" id="sendBtn">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2Z"/></svg>
+    Enviar pedido no WhatsApp
+  </button></div>
+</aside>
+
+<div id="celebrate" role="dialog" aria-label="Pedido pronto">
+  <div class="cele-card">
+    <img src="assets/fatia.webp" alt="Fatia de pizza com queijo puxando">
+    <h2>Pedido <em>na mão!</em></h2>
+    <p id="celeText">Abrimos o WhatsApp da Pizza House com seu pedido prontinho. É só apertar enviar por lá e aguardar a confirmação da casa.</p>
+    <button class="btn btn-gold" id="celeClose" style="width:100%">Voltar pro cardápio</button>
+  </div>
+</div>
+
+<div id="iris"></div>
+<div id="flash"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+var WHATS = "5571999999999";
+var money = function(v){ return "R$ " + v.toFixed(2).replace(".", ","); };
+
+/* ---------------- dados reais do cardápio ---------------- */
+var FLAVORS = [
+  {id:"mussarela", name:"Mussarela", half:22.50, img:"assets/pizza-mussarela.webp", desc:"Mussarela derretida e orégano, a clássica que nunca erra."},
+  {id:"calabresa", name:"Calabresa Acebolada", half:24.00, img:"assets/pizza-calabresa.webp", desc:"Calabresa fatiada, cebola e aquele cheiro que chama a rua toda."},
+  {id:"portuguesa", name:"Portuguesa", half:24.00, img:"assets/pizza-portuguesa.webp", desc:"Presunto, ovo, cebola, ervilha, azeitona e mussarela."},
+  {id:"frango-milho", name:"Frango com Milho", half:27.50, img:"assets/pizza-frango-milho.webp", desc:"Frango desfiado, milho docinho e mussarela gratinada."},
+  {id:"frango-catupiry", name:"Frango Catupiry", half:29.95, img:"assets/pizza-frango-catupiry.webp", desc:"Frango desfiado com gotas generosas de Catupiry Original."},
+  {id:"tres-queijos", name:"Três Queijos", half:30.00, img:"assets/pizza-tres-queijos.webp", desc:"Mussarela, parmesão e Catupiry em camadas cremosas."},
+  {id:"atum", name:"Atum Catupiry", half:30.00, img:"assets/pizza-atum.webp", desc:"Atum, cebola roxa, azeitona e Catupiry."},
+  {id:"chocolate", name:"Chocolate", half:24.95, img:"assets/pizza-chocolate.webp", desc:"A metade doce pra fechar a noite: chocolate e granulado."}
+];
+var COMBOS = [
+  {id:"queridinha", name:"QUERIDINHA", price:44.99, tag:"A FAVORITA", split:["assets/pizza-calabresa.webp","assets/pizza-mussarela.webp"], img:"assets/pizza-calabresa.webp",
+   desc:"1 grande meia calabresa + meia mussarela + refri 1L grátis."},
+  {id:"hexa", name:"COMBO DO HEXA", price:49.90, tag:"SALGADA + DOCE", split:["assets/pizza-calabresa.webp","assets/pizza-chocolate.webp"], img:"assets/pizza-chocolate.webp",
+   desc:"Meia calabresa + meia chocolate + refri 1L grátis. Janta e sobremesa numa caixa só."},
+  {id:"major", name:"COMBO MAJOR", price:59.90, tag:"REFRI 1L GRÁTIS", split:["assets/pizza-calabresa.webp","assets/pizza-frango-catupiry.webp"], img:"assets/pizza-frango-catupiry.webp",
+   desc:"1 grande meia calabresa + meia frango Catupiry + refri 1L grátis."},
+  {id:"duas-grandes", name:"COMBO 2 PIZZA GRANDE", price:89.99, tag:"PRA GALERA", img:"assets/pizza-supremo.webp",
+   desc:"1 toda calabresa + 1 toda mussarela + Refrigerante 1L. Resolve a fome da casa toda."},
+  {id:"familia", name:"COMBO FAMÍLIA", price:89.99, tag:"FAMÍLIA", img:"assets/pizza-hero.webp",
+   desc:"O combo pra reunir todo mundo em volta da mesa, com refri gelado."}
+];
+var ESFIHAS = [
+  {id:"esf-calabresa", name:"Esfiha de Calabresa", price:4.90, img:"assets/esfiha-calabresa.webp", desc:"A porta de entrada: calabresa temperada na massa macia."},
+  {id:"esf-mista", name:"Esfiha Mista", price:5.90, img:"assets/esfiha-queijo.webp", desc:"Presunto e queijo derretendo juntos."},
+  {id:"esf-mussarela", name:"Esfiha de Mussarela", price:7.90, img:"assets/esfiha-queijo.webp", desc:"Queijo puxando a cada mordida."},
+  {id:"esf-dois-queijos", name:"Esfiha Dois Queijos", price:8.90, img:"assets/esfiha-queijo.webp", desc:"Mussarela com toque cremoso extra."},
+  {id:"esf-calabresa-queijo", name:"Esfiha Calabresa com Queijo", price:8.90, img:"assets/esfiha-calabresa.webp", desc:"Calabresa coberta de queijo gratinado."},
+  {id:"esf-frango-queijo", name:"Esfiha Frango com Queijo", price:9.90, img:"assets/esfiha-queijo.webp", desc:"Frango desfiado e queijo em equilíbrio."},
+  {id:"esf-frango-catupiry", name:"Esfiha Frango Catupiry", price:9.90, img:"assets/esfiha-queijo.webp", desc:"A cremosa da casa, com Catupiry Original."},
+  {id:"esf-calabresa-catupiry", name:"Esfiha Calabresa Catupiry", price:9.90, img:"assets/esfiha-calabresa.webp", desc:"Calabresa com gotas de Catupiry por cima."},
+  {id:"esf-chocolate", name:"Esfiha de Chocolate", price:5.90, img:"assets/esfiha-chocolate.webp", desc:"A doce pra fechar: chocolate derretido na massa quentinha.", tag:"DOCE"}
+];
+var BEBIDAS = [
+  {id:"refri-1l", name:"Refrigerante 1L", price:8.00, img:"assets/refri-1l.svg", desc:"Gelada, pra acompanhar a grande."},
+  {id:"refri-zero", name:"Refrigerante zero 1L", price:8.00, img:"assets/refri-1l.svg", desc:"Sem açúcar, mesmo gelo."},
+  {id:"refri-lata", name:"Refrigerante lata", price:5.00, img:"assets/refri-lata.webp", desc:"Lata gelada, do tamanho da esfiha."},
+  {id:"agua", name:"Água mineral", price:3.00, img:"assets/agua.webp", desc:"Pra equilibrar a noite."}
+];
+var BROTO = {id:"broto-brigadeiro", name:"Broto Brigadeiro · 4 fatias", price:24.90, img:"assets/pizza-brigadeiro.webp",
+  desc:"Pizza broto doce de brigadeiro com granulado. Pequena no tamanho, gigante na vontade.", tag:"DOCE"};
+
+/* ---------------- estado ---------------- */
+var cart = {};
+var builder = {mode:"meia", left:"calabresa", right:"mussarela", target:"left", borda:"tradicional", qty:1};
+var fulfill = "Delivery";
+var currentView = "home";
+var lastTransition = "";
+
+function flavorById(id){ for(var i=0;i<FLAVORS.length;i++) if(FLAVORS[i].id===id) return FLAVORS[i]; return FLAVORS[0]; }
+function cartCount(){ var n=0; for(var k in cart) n+=cart[k].qty; return n; }
+function cartTotal(){ var t=0; for(var k in cart) t+=cart[k].price*cart[k].qty; return t; }
+function points(){ return 10 + Math.floor(cartTotal()); }
+
+/* ---------------- render de cards ---------------- */
+function stepperHTML(key){
+  var q = cart[key] ? cart[key].qty : 0;
+  return '<div class="stepper" data-stepper="'+key+'">'
+    + '<button class="minus" data-dec="'+key+'" aria-label="Diminuir" '+(q===0?"disabled":"")+'>−</button>'
+    + '<span class="qty" data-qty="'+key+'">'+q+'</span>'
+    + '<button class="plus" data-inc="'+key+'" aria-label="Adicionar">+</button></div>';
+}
+function itemCard(item, i){
+  var pic = item.split
+    ? '<div class="split-pic"><img class="l" src="'+item.split[0]+'" alt=""><img class="r" src="'+item.split[1]+'" alt=""></div>'
+    : '<img src="'+item.img+'" alt="'+item.name+'">';
+  return '<article class="card" data-search="'+(item.name+" "+item.desc).toLowerCase()+'" style="animation-delay:'+(i*60)+'ms">'
+    + '<div class="pic">'+(item.tag?'<span class="tag'+(item.tag==="DOCE"?" gold":"")+'">'+item.tag+'</span>':"")+pic+'</div>'
+    + '<h3>'+item.name+'</h3><p class="desc">'+item.desc+'</p>'
+    + '<div class="price-row"><span class="price">'+money(item.price)+'</span></div>'
+    + stepperHTML(item.id)+'</article>';
+}
+function flavorCard(f, i){
+  return '<article class="card" data-search="'+(f.name+" pizza "+f.desc).toLowerCase()+'" style="animation-delay:'+(i*60)+'ms">'
+    + '<div class="pic"><img class="round" src="'+f.img+'" alt="Pizza de '+f.name+'"></div>'
+    + '<h3>'+f.name+'</h3><p class="desc">'+f.desc+'</p>'
+    + '<div class="price-row"><span class="price">'+money(f.half*2)+'</span> <small>inteira · metade '+money(f.half)+'</small></div>'
+    + '<button class="mount" data-mount="'+f.id+'">Montar com esse sabor</button></article>';
+}
+
+var CATALOG = {};
+COMBOS.concat(ESFIHAS, BEBIDAS, [BROTO]).forEach(function(it){ CATALOG[it.id]=it; });
+
+document.getElementById("railCombos").innerHTML = COMBOS.map(itemCard).join("");
+document.getElementById("gridEsfihasHome").innerHTML = ESFIHAS.slice(0,4).map(itemCard).join("");
+document.getElementById("railSabores").innerHTML = FLAVORS.map(flavorCard).join("");
+
+var CATS = [
+  {id:"combos", label:"Ofertas Combo", title:'Ofertas <em>Combo</em>', hint:"refri 1L grátis", html:function(){ return COMBOS.map(itemCard).join(""); }},
+  {id:"pizzas", label:"Pizzas", title:'Pizzas <em>tradicionais</em>', hint:"combine dois sabores", html:function(){ return FLAVORS.map(flavorCard).join("") + itemCard(BROTO, 8); }},
+  {id:"esfihas", label:"Esfihas", title:'Esfihas', hint:"a partir de R$ 4,90", html:function(){ return ESFIHAS.map(itemCard).join(""); }},
+  {id:"bebidas", label:"Bebidas", title:'Bebidas <em>geladas</em>', hint:"preços* ilustrativos", html:function(){ return BEBIDAS.map(itemCard).join(""); }}
+];
+document.getElementById("menuSections").innerHTML = CATS.map(function(c){
+  return '<section class="block" id="cat-'+c.id+'" data-cat="'+c.id+'">'
+    + '<div class="sec-head"><h2>'+c.title+'</h2><span class="hint">'+c.hint+'</span></div>'
+    + '<div class="grid">'+c.html()+'</div></section>';
+}).join("");
+document.getElementById("chips").innerHTML = CATS.map(function(c,i){
+  return '<button class="chip'+(i===0?" on":"")+'" data-chip="'+c.id+'">'+c.label+'</button>';
+}).join("");
+
+(function(){
+  var items = ["QUERIDINHA R$ 44,99","REFRI 1L GRÁTIS NOS COMBOS","ESFIHA A PARTIR DE R$ 4,90","MEIA A MEIA DO SEU JEITO","CADA R$ 1 = 1 PONTO","MATA ESCURA · 18H ÀS 23H30"];
+  var seq = items.map(function(t){ return "<span>"+t+" ✦</span>"; }).join("");
+  document.getElementById("ribbonTrack").innerHTML = seq + seq;
+})();
+
+/* ---------------- status aberto/fechado ---------------- */
+function refreshStatus(){
+  var now = new Date(), mins = now.getHours()*60 + now.getMinutes();
+  var open = mins >= 18*60 && mins < 23*60+30;
+  document.getElementById("statusPill").classList.toggle("closed", !open);
+  document.getElementById("statusText").textContent = open ? "Aberto até 23h30" : "Abre às 18h";
+  document.getElementById("menuStatus").textContent = open
+    ? "Aberto agora, até as 23h30 · Mata Escura. Combos, pizzas, esfihas e bebidas."
+    : "Agora estamos fechados — abrimos às 18h. Já deixa o pedido montado.";
+}
+refreshStatus(); setInterval(refreshStatus, 60000);
+
+/* ---------------- navegação com transições variadas ---------------- */
+function showView(name, originEl){
+  if(name === currentView){ window.scrollTo({top:0,behavior:"smooth"}); return; }
+  var order = {home:0, menu:1, builder:2};
+  var dir = order[name] > order[currentView] ? "whip-r" : "whip-l";
+  var apply = function(){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active","whip-r","whip-l"); });
+    var el = document.getElementById("view-"+name);
+    el.classList.add("active");
+    if(name !== "builder" || lastTransition !== "iris") el.classList.add(dir);
+    document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("on", b.dataset.nav===name); });
+    currentView = name;
+    window.scrollTo(0,0);
+  };
+  if(name === "builder" && lastTransition !== "iris"){
+    var iris = document.getElementById("iris");
+    var r = originEl ? originEl.getBoundingClientRect() : null;
+    iris.style.setProperty("--ix", r ? (r.left + r.width/2) + "px" : "50%");
+    iris.style.setProperty("--iy", r ? (r.top + r.height/2) + "px" : "85%");
+    iris.classList.remove("go"); void iris.offsetWidth; iris.classList.add("go");
+    lastTransition = "iris";
+    setTimeout(function(){ apply(); iris.style.transition = "opacity .35s"; iris.style.opacity = "0";
+      setTimeout(function(){ iris.classList.remove("go"); iris.style.opacity=""; iris.style.transition=""; }, 380);
+    }, 300);
+  } else {
+    lastTransition = dir;
+    apply();
+  }
+}
+document.querySelectorAll("[data-nav]").forEach(function(b){
+  b.addEventListener("click", function(){
+    if(b.dataset.nav === "cart"){ openSheet(); return; }
+    showView(b.dataset.nav, b);
+  });
+});
+document.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click", function(){ showView(b.dataset.go, b); });
+});
+
+/* chips + scroll-spy */
+document.getElementById("chips").addEventListener("click", function(e){
+  var chip = e.target.closest("[data-chip]"); if(!chip) return;
+  var sec = document.getElementById("cat-"+chip.dataset.chip);
+  var y = sec.getBoundingClientRect().top + window.scrollY - 74;
+  window.scrollTo({top:y, behavior:"smooth"});
+});
+var spy = new IntersectionObserver(function(entries){
+  entries.forEach(function(en){
+    if(en.isIntersecting){
+      document.querySelectorAll("[data-chip]").forEach(function(c){
+        c.classList.toggle("on", c.dataset.chip === en.target.dataset.cat);
+      });
+    }
+  });
+},{rootMargin:"-30% 0px -55% 0px"});
+document.querySelectorAll("[data-cat]").forEach(function(s){ spy.observe(s); });
+
+/* busca */
+document.getElementById("searchInput").addEventListener("input", function(e){
+  var q = e.target.value.trim().toLowerCase(), any = false;
+  document.querySelectorAll("#menuSections .card").forEach(function(card){
+    var hit = !q || card.dataset.search.indexOf(q) > -1;
+    card.style.display = hit ? "" : "none";
+    if(hit) any = true;
+  });
+  document.querySelectorAll("#menuSections section").forEach(function(sec){
+    var visible = Array.prototype.some.call(sec.querySelectorAll(".card"), function(c){ return c.style.display !== "none"; });
+    sec.style.display = visible ? "" : "none";
+  });
+  document.getElementById("menuEmpty").style.display = any ? "none" : "block";
+});
+
+/* ---------------- carrinho ---------------- */
+function syncSteppers(key){
+  var q = cart[key] ? cart[key].qty : 0;
+  document.querySelectorAll('[data-qty="'+key+'"]').forEach(function(el){
+    el.textContent = q;
+    el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+  });
+  document.querySelectorAll('[data-dec="'+key+'"]').forEach(function(b){ b.disabled = q===0; });
+}
+function syncCartUI(){
+  var n = cartCount(), t = cartTotal();
+  var badge = document.getElementById("navBadge");
+  badge.textContent = n; badge.classList.toggle("show", n>0);
+  badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+  document.getElementById("cartBar").classList.toggle("show", n>0);
+  document.getElementById("cbCount").textContent = n;
+  document.getElementById("cbTotal").textContent = money(t);
+  document.getElementById("cbPts").textContent = "+" + points() + " pontos no Clube";
+  document.getElementById("fidPts").textContent = points();
+  renderSheet();
+}
+function addToCart(key, data, fromEl){
+  if(cart[key]) cart[key].qty += data.qty || 1;
+  else cart[key] = {name:data.name, desc:data.desc||"", price:data.price, qty:data.qty||1, img:data.img};
+  syncSteppers(key); syncCartUI();
+  if(fromEl) flyToCart(fromEl, data.img);
+  toast(data.name + " no pedido");
+}
+function changeQty(key, delta, fromEl){
+  var item = CATALOG[key];
+  if(delta > 0 && item){ addToCart(key, item, fromEl); return; }
+  if(!cart[key]) return;
+  cart[key].qty += delta;
+  if(cart[key].qty <= 0) delete cart[key];
+  syncSteppers(key); syncCartUI();
+}
+document.addEventListener("click", function(e){
+  var inc = e.target.closest("[data-inc]"), dec = e.target.closest("[data-dec]"), mount = e.target.closest("[data-mount]");
+  if(inc){ var card = inc.closest(".card"); changeQty(inc.dataset.inc, 1, card ? card.querySelector(".pic img, .split-pic") : inc); }
+  if(dec){ changeQty(dec.dataset.dec, -1); }
+  if(mount){
+    builder.left = mount.dataset.mount; builder.target = "right"; builder.mode = "meia";
+    syncBuilder(true); showView("builder", mount);
+    toast("Agora escolhe a outra metade");
+  }
+});
+
+/* fly-to-cart */
+function flyToCart(fromEl, imgSrc){
+  if(!fromEl || !imgSrc) return;
+  var r = fromEl.getBoundingClientRect();
+  var target = document.getElementById("navCart").getBoundingClientRect();
+  var ghost = document.createElement("img");
+  ghost.src = imgSrc; ghost.className = "fly"; ghost.alt = "";
+  var size = Math.min(r.width, 110);
+  ghost.style.cssText = "left:"+(r.left + r.width/2 - size/2)+"px;top:"+(r.top + r.height/2 - size/2)+"px;width:"+size+"px;height:"+size+"px";
+  document.body.appendChild(ghost);
+  var dx = target.left + target.width/2 - (r.left + r.width/2);
+  var dy = target.top + target.height/2 - (r.top + r.height/2);
+  ghost.animate([
+    {transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1},
+    {transform:"translate("+(dx*0.55)+"px,"+(dy*0.55 - 70)+"px) scale(.55) rotate(14deg)", opacity:1, offset:.55},
+    {transform:"translate("+dx+"px,"+dy+"px) scale(.14) rotate(30deg)", opacity:.85}
+  ], {duration:680, easing:"cubic-bezier(.34,1.2,.64,1)"}).onfinish = function(){ ghost.remove(); };
+}
+
+var toastTimer;
+function toast(msg){
+  var t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 1900);
+}
+
+/* ---------------- builder ---------------- */
+var flavorsEl = document.getElementById("flavors");
+function renderFlavors(){
+  flavorsEl.innerHTML = FLAVORS.map(function(f){
+    var sel = builder.mode === "inteira" ? builder.left === f.id
+      : (builder.target === "left" ? builder.left === f.id : builder.right === f.id);
+    return '<button class="flavor'+(sel?" sel":"")+'" data-flavor="'+f.id+'">'
+      + '<img src="'+f.img+'" alt=""><span><b>'+f.name+'</b><span>'+money(f.half)+' a metade</span></span></button>';
+  }).join("");
+}
+function builtPrice(){
+  var base = builder.mode === "inteira"
+    ? flavorById(builder.left).half * 2
+    : flavorById(builder.left).half + flavorById(builder.right).half;
+  return base + (builder.borda === "catupiry" ? 9.90 : 0);
+}
+function syncBuilder(animate){
+  var L = flavorById(builder.left), R = flavorById(builder.right);
+  var imgL = document.getElementById("halfImgL"), imgR = document.getElementById("halfImgR");
+  if(imgL.getAttribute("src") !== L.img){ imgL.src = L.img; if(animate){ imgL.classList.remove("enter-l"); void imgL.offsetWidth; imgL.classList.add("enter-l"); } }
+  if(imgR.getAttribute("src") !== R.img){ imgR.src = R.img; if(animate){ imgR.classList.remove("enter-r"); void imgR.offsetWidth; imgR.classList.add("enter-r"); } }
+  document.getElementById("bigPizza").classList.toggle("whole", builder.mode === "inteira");
+  document.getElementById("modeMeia").classList.toggle("on", builder.mode === "meia");
+  document.getElementById("modeInteira").classList.toggle("on", builder.mode === "inteira");
+  document.getElementById("halfLabels").style.display = builder.mode === "inteira" ? "none" : "flex";
+  document.getElementById("labelL").classList.toggle("on", builder.target === "left");
+  document.getElementById("labelR").classList.toggle("on", builder.target === "right");
+  document.getElementById("labelLName").textContent = L.name;
+  document.getElementById("labelRName").textContent = R.name;
+  document.getElementById("labelLPrice").textContent = money(L.half);
+  document.getElementById("labelRPrice").textContent = money(R.half);
+  document.querySelectorAll("[data-borda]").forEach(function(b){ b.classList.toggle("on", b.dataset.borda === builder.borda); });
+  document.getElementById("builtQty").textContent = builder.qty;
+  document.getElementById("builtMinus").disabled = builder.qty <= 1;
+  var p = builtPrice();
+  document.getElementById("builderBadge").textContent = money(p);
+  document.getElementById("addBuiltTotal").textContent = money(p * builder.qty) + (builder.qty>1 ? " · "+builder.qty+" pizzas" : "");
+  renderFlavors();
+}
+flavorsEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-flavor]"); if(!b) return;
+  if(builder.mode === "inteira"){ builder.left = b.dataset.flavor; }
+  else if(builder.target === "left"){ builder.left = b.dataset.flavor; builder.target = "right"; }
+  else { builder.right = b.dataset.flavor; builder.target = "left"; }
+  syncBuilder(true);
+});
+document.getElementById("labelL").addEventListener("click", function(){ builder.target="left"; syncBuilder(false); });
+document.getElementById("labelR").addEventListener("click", function(){ builder.target="right"; syncBuilder(false); });
+document.getElementById("modeMeia").addEventListener("click", function(){ builder.mode="meia"; syncBuilder(true); });
+document.getElementById("modeInteira").addEventListener("click", function(){ builder.mode="inteira"; syncBuilder(true); });
+document.querySelectorAll("[data-borda]").forEach(function(b){
+  b.addEventListener("click", function(){ builder.borda = b.dataset.borda; syncBuilder(false); });
+});
+document.getElementById("builtPlus").addEventListener("click", function(){ builder.qty = Math.min(9, builder.qty+1); syncBuilder(false); });
+document.getElementById("builtMinus").addEventListener("click", function(){ builder.qty = Math.max(1, builder.qty-1); syncBuilder(false); });
+document.getElementById("addBuilt").addEventListener("click", function(){
+  var L = flavorById(builder.left), R = flavorById(builder.right);
+  var name = builder.mode === "inteira" ? "Pizza Grande " + L.name : "Pizza Grande Meia " + L.name + " / Meia " + R.name;
+  var desc = "Borda " + (builder.borda === "catupiry" ? "Catupiry Original" : "massa tradicional");
+  var key = "built-" + builder.mode + "-" + builder.left + "-" + builder.right + "-" + builder.borda;
+  addToCart(key, {name:name, desc:desc, price:builtPrice(), qty:builder.qty, img:L.img}, document.getElementById("bigPizza"));
+  builder.qty = 1; syncBuilder(false);
+});
+syncBuilder(false);
+
+/* ---------------- sheet / pedido ---------------- */
+var sheet = document.getElementById("sheet"), scrim = document.getElementById("scrim");
+function openSheet(){ renderSheet(); sheet.classList.add("show"); scrim.classList.add("show"); }
+function closeSheet(){ sheet.classList.remove("show"); scrim.classList.remove("show"); }
+document.getElementById("cartBar").addEventListener("click", openSheet);
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+scrim.addEventListener("click", closeSheet);
+
+function renderSheet(){
+  var wrap = document.getElementById("cartLines");
+  var keys = Object.keys(cart);
+  if(!keys.length){
+    wrap.innerHTML = '<div class="cart-empty"><img src="assets/fatia.webp" alt=""><br>Seu pedido tá vazio.<br>Bora montar uma pizza?</div>';
+  } else {
+    wrap.innerHTML = keys.map(function(k){
+      var it = cart[k];
+      return '<div class="cart-line"><img src="'+it.img+'" alt="">'
+        + '<div class="cl-info"><b>'+it.name+'</b>'
+        + (it.desc ? '<span class="cl-desc">'+it.desc+'</span>' : "")
+        + '<div class="cl-price">'+money(it.price*it.qty)+'</div></div>'
+        + stepperHTML(k)+'</div>';
+    }).join("");
+  }
+  var t = cartTotal(), pts = points();
+  document.getElementById("sheetPts").textContent = "+" + pts;
+  document.getElementById("ptsFill").style.width = Math.min(100, pts) + "%";
+  document.getElementById("ptsHint").textContent = t > 0
+    ? "10 de boas-vindas + " + Math.floor(t) + " desse pedido (1 ponto a cada R$ 1)."
+    : "10 pontos de boas-vindas de cliente novo + 1 ponto a cada R$ 1.";
+  document.getElementById("subTotal").textContent = money(t);
+  document.getElementById("grandTotal").textContent = money(t);
+  document.getElementById("deliveryNote").textContent = fulfill === "Delivery" ? "confirmada no WhatsApp" : "retirada na loja";
+  document.getElementById("sendBtn").disabled = !keys.length;
+}
+document.getElementById("fulfillSeg").addEventListener("click", function(e){
+  var b = e.target.closest("[data-fulfill]"); if(!b) return;
+  fulfill = b.dataset.fulfill;
+  document.querySelectorAll("[data-fulfill]").forEach(function(x){ x.classList.toggle("on", x===b); });
+  document.getElementById("custAddr").style.display = fulfill === "Delivery" ? "" : "none";
+  renderSheet();
+});
+
+/* enviar */
+document.getElementById("sendBtn").addEventListener("click", function(){
+  var keys = Object.keys(cart);
+  if(!keys.length) return;
+  var lines = ["Olá, Pizza House! Quero fazer um pedido:", ""];
+  keys.forEach(function(k){
+    var it = cart[k];
+    lines.push(it.qty + "x " + it.name + (it.desc ? " (" + it.desc + ")" : "") + " — " + money(it.price*it.qty));
+  });
+  lines.push("", "Total: " + money(cartTotal()) + (fulfill==="Delivery" ? " + entrega" : ""));
+  lines.push("Forma: " + fulfill);
+  var name = document.getElementById("custName").value.trim();
+  var addr = document.getElementById("custAddr").value.trim();
+  var obs = document.getElementById("custObs").value.trim();
+  if(name) lines.push("Nome: " + name);
+  if(fulfill === "Delivery" && addr) lines.push("Endereço: " + addr);
+  if(obs) lines.push("Observação: " + obs);
+  lines.push("", "Pontos do Clube nesse pedido: +" + points());
+  var url = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent(lines.join("\n"));
+
+  var flash = document.getElementById("flash");
+  flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
+  closeSheet();
+  document.getElementById("celeText").textContent =
+    "Abrimos o WhatsApp da Pizza House com seu pedido de " + money(cartTotal()) + " prontinho (+" + points() + " pontos no Clube). É só apertar enviar por lá e aguardar a confirmação da casa.";
+  setTimeout(function(){
+    document.getElementById("celebrate").classList.add("show");
+    sliceRain();
+    window.open(url, "_blank");
+  }, 420);
+});
+function sliceRain(){
+  for(var i=0;i<16;i++){
+    var s = document.createElement("img");
+    s.src = "assets/fatia.webp"; s.alt = ""; s.className = "rain";
+    var size = 34 + Math.random()*46;
+    s.style.cssText = "left:"+(Math.random()*96)+"vw;width:"+size+"px;animation-duration:"+(1.6+Math.random()*1.4)+"s;animation-delay:"+(Math.random()*.5)+"s";
+    document.body.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); }, 3800); })(s);
+  }
+}
+document.getElementById("celeClose").addEventListener("click", function(){
+  document.getElementById("celebrate").classList.remove("show");
+  showView("menu");
+});
+syncCartUI();
+</script>
+</body>
+</html>
