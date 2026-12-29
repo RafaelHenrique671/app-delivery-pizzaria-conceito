@@ -1,0 +1,251 @@
+{
+  "itens": [
+    {
+      "id": "mussarela",
+      "item": "Mussarela",
+      "preco": 22.5,
+      "imagens": [
+        "imagens/pizza-mussarela.webp"
+      ]
+    },
+    {
+      "id": "calabresa",
+      "item": "Calabresa Acebolada",
+      "preco": 24.0,
+      "imagens": [
+        "imagens/pizza-calabresa.webp"
+      ]
+    },
+    {
+      "id": "portuguesa",
+      "item": "Portuguesa",
+      "preco": 24.0,
+      "imagens": [
+        "imagens/pizza-portuguesa.webp"
+      ]
+    },
+    {
+      "id": "frango-milho",
+      "item": "Frango com Milho",
+      "preco": 27.5,
+      "imagens": [
+        "imagens/pizza-frango-milho.webp"
+      ]
+    },
+    {
+      "id": "frango-catupiry",
+      "item": "Frango Catupiry",
+      "preco": 29.95,
+      "imagens": [
+        "imagens/pizza-frango-catupiry.webp"
+      ]
+    },
+    {
+      "id": "tres-queijos",
+      "item": "Três Queijos",
+      "preco": 30.0,
+      "imagens": [
+        "imagens/pizza-tres-queijos.webp"
+      ]
+    },
+    {
+      "id": "atum",
+      "item": "Atum Catupiry",
+      "preco": 30.0,
+      "imagens": [
+        "imagens/pizza-atum.webp"
+      ]
+    },
+    {
+      "id": "chocolate",
+      "item": "Chocolate",
+      "preco": 24.95,
+      "imagens": [
+        "imagens/pizza-chocolate.webp"
+      ]
+    },
+    {
+      "id": "queridinha",
+      "item": "QUERIDINHA",
+      "preco": 44.99,
+      "imagens": [
+        "imagens/pizza-calabresa.webp",
+        "imagens/pizza-mussarela.webp",
+        "imagens/pizza-calabresa.webp"
+      ]
+    },
+    {
+      "id": "hexa",
+      "item": "COMBO DO HEXA",
+      "preco": 49.9,
+      "imagens": [
+        "imagens/pizza-calabresa.webp",
+        "imagens/pizza-chocolate.webp",
+        "imagens/pizza-chocolate.webp"
+      ]
+    },
+    {
+      "id": "major",
+      "item": "COMBO MAJOR",
+      "preco": 59.9,
+      "imagens": [
+        "imagens/pizza-calabresa.webp",
+        "imagens/pizza-frango-catupiry.webp",
+        "imagens/pizza-frango-catupiry.webp"
+      ]
+    },
+    {
+      "id": "duas-grandes",
+      "item": "COMBO 2 PIZZA GRANDE",
+      "preco": 89.99,
+      "imagens": [
+        "imagens/pizza-supremo.webp"
+      ]
+    },
+    {
+      "id": "familia",
+      "item": "COMBO FAMÍLIA",
+      "preco": 89.99,
+      "imagens": [
+        "imagens/pizza-hero.webp"
+      ]
+    },
+    {
+      "id": "esf-calabresa",
+      "item": "Esfiha de Calabresa",
+      "preco": 4.9,
+      "imagens": [
+        "imagens/esfiha-calabresa.webp"
+      ]
+    },
+    {
+      "id": "esf-mista",
+      "item": "Esfiha Mista",
+      "preco": 5.9,
+      "imagens": [
+        "imagens/esfiha-queijo.webp"
+      ]
+    },
+    {
+      "id": "esf-mussarela",
+      "item": "Esfiha de Mussarela",
+      "preco": 7.9,
+      "imagens": [
+        "imagens/esfiha-queijo.webp"
+      ]
+    },
+    {
+      "id": "esf-dois-queijos",
+      "item": "Esfiha Dois Queijos",
+      "preco": 8.9,
+      "imagens": [
+        "imagens/esfiha-queijo.webp"
+      ]
+    },
+    {
+      "id": "esf-calabresa-queijo",
+      "item": "Esfiha Calabresa com Queijo",
+      "preco": 8.9,
+      "imagens": [
+        "imagens/esfiha-calabresa.webp"
+      ]
+    },
+    {
+      "id": "esf-frango-queijo",
+      "item": "Esfiha Frango com Queijo",
+      "preco": 9.9,
+      "imagens": [
+        "imagens/esfiha-queijo.webp"
+      ]
+    },
+    {
+      "id": "esf-frango-catupiry",
+      "item": "Esfiha Frango Catupiry",
+      "preco": 9.9,
+      "imagens": [
+        "imagens/esfiha-queijo.webp"
+      ]
+    },
+    {
+      "id": "esf-calabresa-catupiry",
+      "item": "Esfiha Calabresa Catupiry",
+      "preco": 9.9,
+      "imagens": [
+        "imagens/esfiha-calabresa.webp"
+      ]
+    },
+    {
+      "id": "esf-chocolate",
+      "item": "Esfiha de Chocolate",
+      "preco": 5.9,
+      "imagens": [
+        "imagens/esfiha-chocolate.webp"
+      ]
+    },
+    {
+      "id": "refri-1l",
+      "item": "Refrigerante 1L",
+      "preco": 8.0,
+      "imagens": [
+        "imagens/refri-1l.svg"
+      ]
+    },
+    {
+      "id": "refri-zero",
+      "item": "Refrigerante zero 1L",
+      "preco": 8.0,
+      "imagens": [
+        "imagens/refri-1l.svg"
+      ]
+    },
+    {
+      "id": "refri-lata",
+      "item": "Refrigerante lata",
+      "preco": 5.0,
+      "imagens": [
+        "imagens/refri-lata.webp"
+      ]
+    },
+    {
+      "id": "agua",
+      "item": "Água mineral",
+      "preco": 3.0,
+      "imagens": [
+        "imagens/agua.webp"
+      ]
+    },
+    {
+      "id": "broto-brigadeiro",
+      "item": "Broto Brigadeiro · 4 fatias",
+      "preco": 24.9,
+      "imagens": [
+        "imagens/pizza-brigadeiro.webp"
+      ]
+    }
+  ],
+  "total_itens_com_imagem": 27,
+  "total_arquivos_imagens": 21,
+  "arquivos": [
+    "imagens/agua.webp",
+    "imagens/esfiha-calabresa.webp",
+    "imagens/esfiha-chocolate.webp",
+    "imagens/esfiha-queijo.webp",
+    "imagens/fatia.webp",
+    "imagens/ing-0.webp",
+    "imagens/ing-3.webp",
+    "imagens/logo.svg",
+    "imagens/pizza-atum.webp",
+    "imagens/pizza-brigadeiro.webp",
+    "imagens/pizza-calabresa.webp",
+    "imagens/pizza-chocolate.webp",
+    "imagens/pizza-frango-catupiry.webp",
+    "imagens/pizza-frango-milho.webp",
+    "imagens/pizza-hero.webp",
+    "imagens/pizza-mussarela.webp",
+    "imagens/pizza-portuguesa.webp",
+    "imagens/pizza-supremo.webp",
+    "imagens/pizza-tres-queijos.webp",
+    "imagens/refri-1l.svg",
+    "imagens/refri-lata.webp"
+  ]
+}
