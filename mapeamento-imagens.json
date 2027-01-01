@@ -66,7 +66,7 @@
     },
     {
       "id": "queridinha",
-      "item": "QUERIDINHA",
+      "item": "COMBO CLÁSSICO",
       "preco": 44.99,
       "imagens": [
         "imagens/pizza-calabresa.webp",
@@ -76,7 +76,7 @@
     },
     {
       "id": "hexa",
-      "item": "COMBO DO HEXA",
+      "item": "COMBO DUETO",
       "preco": 49.9,
       "imagens": [
         "imagens/pizza-calabresa.webp",
@@ -86,7 +86,7 @@
     },
     {
       "id": "major",
-      "item": "COMBO MAJOR",
+      "item": "COMBO MESTRE",
       "preco": 59.9,
       "imagens": [
         "imagens/pizza-calabresa.webp",
@@ -96,7 +96,7 @@
     },
     {
       "id": "duas-grandes",
-      "item": "COMBO 2 PIZZA GRANDE",
+      "item": "COMBO DUPLA GRANDE",
       "preco": 89.99,
       "imagens": [
         "imagens/pizza-supremo.webp"
@@ -104,7 +104,7 @@
     },
     {
       "id": "familia",
-      "item": "COMBO FAMÍLIA",
+      "item": "COMBO MESA CHEIA",
       "preco": 89.99,
       "imagens": [
         "imagens/pizza-hero.webp"

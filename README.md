@@ -1,8 +1,8 @@
-# Calango's Pizza — App de pedidos
+# Forno Solar Pizza — App de pedidos
 
 Web app de pedidos para pizzaria: sabores, tamanhos, bordas e bebidas com montagem passo a passo do pedido.
 
-> Prévia de app de pedidos montada para apresentação à Calango's Pizza (Mata Escura, Salvador). A loja ainda não adotou esta página.
+> Prévia de app de pedidos montada para apresentação à Forno Solar Pizza (modelo demonstrativo). A loja ainda não adotou esta página.
 
 ## Stack
 HTML, CSS e JavaScript puro em página única, mobile-first, sem backend.

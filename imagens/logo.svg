@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="PIZZA HOUSE">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="FORNO SOLAR">
   <circle cx="200" cy="200" r="192" fill="#0a0a0a"/>
   <circle cx="200" cy="200" r="178" fill="none" stroke="#d90416" stroke-width="6"/>
-  <text x="200" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="44" letter-spacing="3" fill="#f5d76e">PIZZA</text>
-  <text x="200" y="248" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="10" fill="#d90416">HOUSE</text>
+  <text x="200" y="196" text-anchor="middle" font-family="Georgia, serif" font-size="44" letter-spacing="3" fill="#f5d76e">FORNO</text>
+  <text x="200" y="248" text-anchor="middle" font-family="Georgia, serif" font-size="34" letter-spacing="10" fill="#d90416">SOLAR</text>
 </svg>
